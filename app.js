@@ -637,12 +637,142 @@ function setupAdminPanel() {
     saveCollection('users', users.map((u) => withAudit(u, true)));
   }
 
+  function normalizeKey(key) {
+    return String(key || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  }
+
+  function normalizeRowKeys(row) {
+    const normalized = {};
+    Object.keys(row || {}).forEach((key) => {
+      normalized[normalizeKey(key)] = row[key];
+    });
+    return normalized;
+  }
+
+  function requiredColumnsPresent(rows, requiredColumns) {
+    if (!rows.length) return { ok: false, missing: requiredColumns };
+    const normalizedKeys = Object.keys(normalizeRowKeys(rows[0]));
+    const missing = requiredColumns.filter((col) => !normalizedKeys.includes(col));
+    return { ok: missing.length === 0, missing };
+  }
+
+  function applyLiftingEquipmentRows(rows) {
+    const requiredColumns = ['unique_id', 'equipment_serial_no', 'equipment_type', 'equipment_name', 'unit', 'next_due_date'];
+    const check = requiredColumnsPresent(rows, requiredColumns);
+    if (!check.ok) throw new Error(`Lifting upload failed. Missing columns: ${check.missing.join(', ')}`);
+    const normalized = rows.map((row) => {
+      const n = normalizeRowKeys(row);
+      return withAudit({
+        id: n.id || generateId('LEQ'),
+        unique_id: n.unique_id || '',
+        equipment_serial_no: n.equipment_serial_no || '',
+        equipment_type: n.equipment_type || '',
+        equipment_name: n.equipment_name || '',
+        capacity_ton: n.capacity_ton || '',
+        test_load: n.test_load || '',
+        unit: n.unit || '',
+        location: n.location || '',
+        make: n.make || '',
+        observation: n.observation || '',
+        year_of_installation: n.year_of_installation || '',
+        testing_date: n.testing_date || '',
+        next_due_date: n.next_due_date || '',
+        frequency: n.frequency || '',
+        remark: n.remark || '',
+        in_use: n.in_use || '',
+        last_tested_date: n.last_tested_date || ''
+      }, true);
+    });
+    saveCollection('liftingEquipment', normalized);
+  }
+
+  function applyPressureVesselRows(rows) {
+    const requiredColumns = ['sr_no', 'unit', 'tag_no', 'equipment_name', 'next_due_month'];
+    const check = requiredColumnsPresent(rows, requiredColumns);
+    if (!check.ok) throw new Error(`Pressure vessel upload failed. Missing columns: ${check.missing.join(', ')}`);
+    const normalized = rows.map((row) => {
+      const n = normalizeRowKeys(row);
+      return withAudit({
+        id: n.id || generateId('PV'),
+        sr_no: n.sr_no || '',
+        unit: n.unit || '',
+        tag_no: n.tag_no || '',
+        equipment_name: n.equipment_name || '',
+        equipment_service: n.equipment_service || '',
+        volume_in_m3: n.volume_in_m3 || '',
+        design_pressure_in_kg_per_cm2: n.design_pressure_in_kg_per_cm2 || '',
+        design_temp: n.design_temp || '',
+        moc: n.moc || '',
+        last_insp_month: n.last_insp_month || '',
+        next_due_month: n.next_due_month || ''
+      }, true);
+    });
+    saveCollection('pressureVessels', normalized);
+  }
+
+  function applySteamTrapRows(rows) {
+    const requiredColumns = ['tag_id', 'unit_name', 'tag_number', 'trap_location_details'];
+    const check = requiredColumnsPresent(rows, requiredColumns);
+    if (!check.ok) throw new Error(`Steam trap upload failed. Missing columns: ${check.missing.join(', ')}`);
+    const normalized = rows.map((row) => {
+      const n = normalizeRowKeys(row);
+      return withAudit({
+        id: n.id || generateId('ST'),
+        tag_id: n.tag_id || '',
+        unit_name: n.unit_name || '',
+        area: n.area || '',
+        survey_date: n.survey_date || '',
+        tag_number: n.tag_number || '',
+        trap_location_details: n.trap_location_details || '',
+        ups_pressure_level: n.ups_pressure_level || '',
+        ups_pressure_in_barg: n.ups_pressure_in_barg || '',
+        trap_application: n.trap_application || '',
+        trap_size_nb: n.trap_size_nb || '',
+        trap_model_in_audit: n.trap_model_in_audit || '',
+        orifice_size_in_mm: n.orifice_size_in_mm || '',
+        trap_make: n.trap_make || '',
+        module_code: n.module_code || '',
+        end_connection: n.end_connection || ''
+      }, true);
+    });
+    saveCollection('steamTraps', normalized);
+  }
+
   function downloadTemplate() {
     const wb = XLSX.utils.book_new();
     if (uploadTypeSelect.value === 'users') {
       const ws = XLSX.utils.json_to_sheet([{ username: 'new.user', password: 'pass@123', role: 'inspector', approved: false, request_date: '2026-01-20', approved_by: '' }]);
       XLSX.utils.book_append_sheet(wb, ws, 'users_template');
       XLSX.writeFile(wb, 'ATR2026_Users_Template.xlsx');
+      return;
+    }
+    if (uploadTypeSelect.value === 'lifting_equipment') {
+      const ws = XLSX.utils.json_to_sheet([{
+        unique_id: 'LEQ-001', equipment_serial_no: 'SER-001', equipment_type: 'E.O.T', equipment_name: 'EOT Main Crane',
+        capacity_ton: 5, test_load: 6.25, unit: 'GCU-I', location: 'Bay-1', make: 'OEM', observation: '',
+        year_of_installation: 2018, testing_date: '2026-01-10', next_due_date: '2026-07-10', frequency: '6M', remark: '', in_use: 'Yes', last_tested_date: '2026-01-10'
+      }]);
+      XLSX.utils.book_append_sheet(wb, ws, 'lifting_template');
+      XLSX.writeFile(wb, 'Lifting_Equipment_Template.xlsx');
+      return;
+    }
+    if (uploadTypeSelect.value === 'pressure_vessel') {
+      const ws = XLSX.utils.json_to_sheet([{
+        sr_no: 'PV-001', unit: 'GPU-I', tag_no: 'PV-TAG-01', equipment_name: 'Flash Drum', equipment_service: 'Process',
+        volume_in_m3: 12, design_pressure_in_kg_per_cm2: 20, design_temp: '80C', moc: 'CS', last_insp_month: '2026-01', next_due_month: '2026-07'
+      }]);
+      XLSX.utils.book_append_sheet(wb, ws, 'pressure_vessel_template');
+      XLSX.writeFile(wb, 'Pressure_Vessel_Template.xlsx');
+      return;
+    }
+    if (uploadTypeSelect.value === 'steam_trap') {
+      const ws = XLSX.utils.json_to_sheet([{
+        tag_id: 'ST-001', unit_name: 'PP-I', area: 'Area-A', survey_date: '2026-01-15', tag_number: 'TRAP-100',
+        trap_location_details: 'Line 5', ups_pressure_level: 'Medium', ups_pressure_in_barg: 8, trap_application: 'Drain',
+        trap_size_nb: '25', trap_model_in_audit: 'TD42', orifice_size_in_mm: 5, trap_make: 'BrandX', module_code: 'M-10', end_connection: 'Flanged'
+      }]);
+      XLSX.utils.book_append_sheet(wb, ws, 'steam_trap_template');
+      XLSX.writeFile(wb, 'Steam_Trap_Template.xlsx');
       return;
     }
     const ws = XLSX.utils.json_to_sheet([{ id: '', unit_name: 'GCU-1', equipment_type: 'Vessel', equipment_tag_number: 'TAG-001', inspection_type: 'Planned', equipment_name: 'Eq Name', status: 'Scaffolding Prepared', final_status: 'Not Started' }]);
@@ -694,6 +824,9 @@ function setupAdminPanel() {
       const wb = XLSX.read(e.target.result, { type: 'array' });
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
       if (uploadTypeSelect.value === 'users') applyUsersExcelRows(rows);
+      else if (uploadTypeSelect.value === 'lifting_equipment') applyLiftingEquipmentRows(rows);
+      else if (uploadTypeSelect.value === 'pressure_vessel') applyPressureVesselRows(rows);
+      else if (uploadTypeSelect.value === 'steam_trap') applySteamTrapRows(rows);
       else applyInspectionExcelRows(rows);
       message.textContent = `Upload success: ${rows.length} rows processed.`;
       renderUsers();

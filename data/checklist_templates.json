@@ -1,0 +1,111 @@
+{
+  "templates": [
+    {
+      "template_code": "LIFTING_V1",
+      "template_name": "Lifting Equipment Inspection",
+      "equipment_class": "lifting_equipment",
+      "final_decision_options": ["PASS", "REJECTED"],
+      "sections": [
+        {"code": "S0", "title": "General Details"},
+        {"code": "S1", "title": "Statutory & Identification"},
+        {"code": "S2", "title": "Pre-Load Visual Inspection"},
+        {"code": "S3", "title": "Critical Component Check"},
+        {"code": "S4", "title": "Equipment Specific Check"},
+        {"code": "S5", "title": "Operational Check (No Load)"},
+        {"code": "S6", "title": "Load Test"},
+        {"code": "S7", "title": "Post Load Test"},
+        {"code": "S8", "title": "Final Decision"}
+      ],
+      "activities": [
+        {"code": "SWL_MARKED", "section": "S1", "text": "SWL marked and visible", "type": "yes_no", "mandatory": true},
+        {"code": "EQ_IDENT", "section": "S1", "text": "Equipment identification available", "type": "yes_no"},
+        {"code": "LOAD_CHART", "section": "S1", "text": "Load chart available (for cranes)", "type": "yes_no"},
+        {"code": "NO_USE_BEYOND_SWL", "section": "S1", "text": "No use beyond SWL except testing", "type": "yes_no"},
+        {"code": "VIS_CRACKS", "section": "S2", "text": "Check for visible cracks / deformation", "type": "yes_no"},
+        {"code": "VIS_CORROSION", "section": "S2", "text": "Check excessive corrosion in structure and component", "type": "yes_no"},
+        {"code": "VIS_FASTENERS", "section": "S2", "text": "Check for loose fasteners", "type": "yes_no"},
+        {"code": "BRAKE_HOLDING", "section": "S3", "text": "Holding capacity (No slip during load)", "type": "yes_no"},
+        {"code": "ROPE_DAMAGE", "section": "S3", "text": "No broken strands / bird caging", "type": "yes_no"},
+        {"code": "HOOK_LATCH", "section": "S3", "text": "Safety latch present", "type": "yes_no"},
+        {"code": "EOT_GANTRY", "section": "S4", "text": "Gantry girder & base (no crack / looseness)", "type": "yes_no", "show_if": {"equipment_type": ["E.O.T"]}},
+        {"code": "MOBILE_LOAD_CHART", "section": "S4", "text": "Load chart available & followed", "type": "yes_no", "show_if": {"equipment_type": ["Crane", "Hydra"]}},
+        {"code": "LIFT_INTERLOCK", "section": "S4", "text": "Interlocking system working", "type": "yes_no", "show_if": {"equipment_type": ["Lift"]}},
+        {"code": "FORKLIFT_TYRES", "section": "S4", "text": "Tires", "type": "text", "show_if": {"equipment_type": ["Forklift"]}},
+        {"code": "SLING_CUTS", "section": "S4", "text": "No cuts / cracks / wear", "type": "yes_no", "show_if": {"equipment_type": ["Nylon Sling", "Wire Rope Sling"]}},
+        {"code": "CPB_LOAD_CHAIN", "section": "S4", "text": "Load chain condition", "type": "text", "show_if": {"equipment_type": ["Chain Pulley Block"]}},
+        {"code": "MONORAIL_STOPPER", "section": "S4", "text": "End stopper present", "type": "yes_no", "show_if": {"equipment_type": ["Monorail"]}},
+        {"code": "OP_NOISE", "section": "S5", "text": "No abnormal noise", "type": "yes_no"},
+        {"code": "LOAD_SWL", "section": "S6", "text": "SWL", "type": "numeric"},
+        {"code": "LOAD_TEST_LOAD", "section": "S6", "text": "Test Load", "type": "numeric"},
+        {"code": "POST_NEW_CRACK", "section": "S7", "text": "New cracks / defects", "type": "yes_no"},
+        {"code": "FINAL_DECISION", "section": "S8", "text": "Final Decision", "type": "dropdown", "options": ["PASS", "REJECTED"], "mandatory": true}
+      ]
+    },
+    {
+      "template_code": "PRESSURE_VESSEL_V1",
+      "template_name": "Pressure Vessel Inspection",
+      "equipment_class": "pressure_vessel",
+      "final_decision_options": ["PASS", "REJECTED"],
+      "sections": [
+        {"code": "PV0", "title": "Header"},
+        {"code": "PV1", "title": "Inspection Activities"},
+        {"code": "PV2", "title": "UT Readings"},
+        {"code": "PV3", "title": "Final Decision"}
+      ],
+      "activities": [
+        {"code": "PV01", "section": "PV1", "text": "Check operating pressure and note", "type": "text"},
+        {"code": "PV02", "section": "PV1", "text": "Check name plate details", "type": "text"},
+        {"code": "PV03", "section": "PV1", "text": "Check Paint at top, bottom, middle", "type": "text"},
+        {"code": "PV04", "section": "PV1", "text": "Check Paint at Ladder, Supports", "type": "text"},
+        {"code": "PV05", "section": "PV1", "text": "Check insulation at top, bottom, middle", "type": "text"},
+        {"code": "PV06", "section": "PV1", "text": "Check Condition of Skirt, Fire Proofing", "type": "text"},
+        {"code": "PV07", "section": "PV1", "text": "Check concrete/steel saddle supports", "type": "text"},
+        {"code": "PV08", "section": "PV1", "text": "Check inside of skirt for water logging", "type": "text"},
+        {"code": "PV09", "section": "PV1", "text": "Check of corrosion, pitting in shell", "type": "text"},
+        {"code": "PV10", "section": "PV1", "text": "Check the condition of welds and HAZ", "type": "text"},
+        {"code": "PV11", "section": "PV1", "text": "Check foundation of saddle support", "type": "text"},
+        {"code": "PV12", "section": "PV1", "text": "Check foundation of bolts and shims", "type": "text"},
+        {"code": "PV13", "section": "PV1", "text": "Check Earth connection (Ladder/Vessel)", "type": "text"},
+        {"code": "PV14", "section": "PV1", "text": "Check Supports of Vessel for pipe lines", "type": "text"},
+        {"code": "PV15", "section": "PV1", "text": "Check Cond. of Nozzles for Corrosion", "type": "text"},
+        {"code": "PV16", "section": "PV1", "text": "Check Inspection pockets are provided or not", "type": "yes_no"},
+        {"code": "PV17", "section": "PV1", "text": "Check Drain valve provided or not", "type": "yes_no"},
+        {"code": "PV18", "section": "PV1", "text": "Check Pressure Gauge for SWP", "type": "text"},
+        {"code": "PV19", "section": "PV1", "text": "Check Short bolting of piping", "type": "text"},
+        {"code": "PV20", "section": "PV1", "text": "Check Insulation of connecting pipe", "type": "text"},
+        {"code": "PV21", "section": "PV1", "text": "Check Drain holes in skirt provided/not", "type": "yes_no"},
+        {"code": "PV22", "section": "PV1", "text": "Whether internal possible or not", "type": "yes_no"},
+        {"code": "PV23", "section": "PV1", "text": "Check all fittings", "type": "text"},
+        {"code": "PV24", "section": "PV1", "text": "Check all flanged joints and nozzles", "type": "text"},
+        {"code": "PV25", "section": "PV1", "text": "Check all flanged joints for short bolting", "type": "text"},
+        {"code": "PV26", "section": "PV1", "text": "Check all tell-tale holes for leaks", "type": "text"},
+        {"code": "PV27", "section": "PV1", "text": "Check shell/channel for bulges or dents", "type": "text"},
+        {"code": "PV28", "section": "PV1", "text": "Carry out UT at different locations", "type": "text"},
+        {"code": "PV29", "section": "PV1", "text": "Make sketch of vessel & UT reading", "type": "text"},
+        {"code": "PV30", "section": "PV1", "text": "State defects affect operation", "type": "text"},
+        {"code": "PV_FINAL_DECISION", "section": "PV3", "text": "Final Decision", "type": "dropdown", "options": ["PASS", "REJECTED"], "mandatory": true}
+      ]
+    },
+    {
+      "template_code": "STEAM_TRAP_V1",
+      "template_name": "Steam Trap Inspection",
+      "equipment_class": "steam_trap",
+      "final_decision_options": ["PASS", "REJECTED"],
+      "sections": [
+        {"code": "ST1", "title": "Steam Trap Checklist"}
+      ],
+      "activities": [
+        {"code": "US_TEMP", "section": "ST1", "text": "U/S Temp Level (°C)", "type": "numeric"},
+        {"code": "DS_TEMP", "section": "ST1", "text": "D/S Temp Level (°C)", "type": "numeric"},
+        {"code": "RV_STATUS", "section": "ST1", "text": "R/V Status", "type": "text"},
+        {"code": "IV_STATUS", "section": "ST1", "text": "I/V Status", "type": "text"},
+        {"code": "UV_STATUS", "section": "ST1", "text": "U/V Status", "type": "text"},
+        {"code": "BV_STATUS", "section": "ST1", "text": "B/V Status", "type": "text"},
+        {"code": "DV_STATUS", "section": "ST1", "text": "D/V Status", "type": "text"},
+        {"code": "TRAP_CONDITION", "section": "ST1", "text": "Trap Condition", "type": "dropdown", "options": ["RC", "Passing", "disc issue", "chocking"], "mandatory": true},
+        {"code": "JOB_TYPE", "section": "ST1", "text": "Job Type", "type": "dropdown", "options": ["Hot job", "cold job", "hotjob shutdown", "cold job shutdown"], "mandatory": true},
+        {"code": "ST_FINAL_DECISION", "section": "ST1", "text": "Final Decision", "type": "dropdown", "options": ["PASS", "REJECTED"], "mandatory": true}
+      ]
+    }
+  ]
+}

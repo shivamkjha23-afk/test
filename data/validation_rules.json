@@ -1,0 +1,61 @@
+{
+  "rules": [
+    {
+      "equipment_class": "lifting_equipment",
+      "activity_code": "SWL_MARKED",
+      "required": true,
+      "allowed_values": ["Yes", "No"]
+    },
+    {
+      "equipment_class": "lifting_equipment",
+      "activity_code": "FINAL_DECISION",
+      "required": true,
+      "allowed_values": ["PASS", "REJECTED"]
+    },
+    {
+      "equipment_class": "pressure_vessel",
+      "activity_code": "PV_FINAL_DECISION",
+      "required": true,
+      "allowed_values": ["PASS", "REJECTED"]
+    },
+    {
+      "equipment_class": "pressure_vessel",
+      "activity_code": "UT_TOP",
+      "type": "numeric",
+      "min": 0,
+      "max": 200
+    },
+    {
+      "equipment_class": "pressure_vessel",
+      "activity_code": "UT_MIDDLE",
+      "type": "numeric",
+      "min": 0,
+      "max": 200
+    },
+    {
+      "equipment_class": "pressure_vessel",
+      "activity_code": "UT_BOTTOM",
+      "type": "numeric",
+      "min": 0,
+      "max": 200
+    },
+    {
+      "equipment_class": "steam_trap",
+      "activity_code": "TRAP_CONDITION",
+      "required": true,
+      "allowed_values": ["RC", "Passing", "disc issue", "chocking"]
+    },
+    {
+      "equipment_class": "steam_trap",
+      "activity_code": "JOB_TYPE",
+      "required": true,
+      "allowed_values": ["Hot job", "cold job", "hotjob shutdown", "cold job shutdown"]
+    },
+    {
+      "equipment_class": "steam_trap",
+      "activity_code": "ST_FINAL_DECISION",
+      "required": true,
+      "allowed_values": ["PASS", "REJECTED"]
+    }
+  ]
+}
