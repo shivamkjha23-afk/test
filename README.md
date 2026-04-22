@@ -110,6 +110,7 @@ This repository now includes initial development assets for the offline inspecti
 - Offline dashboard page: `phase_dashboard.html`
 - Validation email draft preview: `validation.html` (Observation Email Draft Preview section)
 - Validation USB import supports both pasted JSON and uploaded package JSON file
+- Validation list supports filtering by status and assigned SIC
 - Checklist image attachment capture: `offline_checklist.html`
 - Inspection checklist history page: `history.html`
 - Due schedule grouped view page: `due_schedule.html`

@@ -22,6 +22,19 @@
       <main>
         <section class="table-card">
           <div class="list-actions">
+            <label>Status
+              <select id="validationStatusFilter">
+                <option value="">All</option>
+                <option value="draft">Draft</option>
+                <option value="submitted">Submitted</option>
+                <option value="reviewed">Reviewed</option>
+                <option value="observation">Observation</option>
+                <option value="closed">Closed</option>
+              </select>
+            </label>
+            <label>Assigned SIC
+              <input id="validationSicFilter" type="text" placeholder="Filter by SIC" />
+            </label>
             <button class="btn" type="button" id="refreshValidationBtn">Refresh</button>
             <button class="btn" type="button" id="markReviewedBtn">Mark Reviewed</button>
             <button class="btn" type="button" id="markObservationBtn">Mark Observation</button>

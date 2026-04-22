@@ -4,6 +4,8 @@ function setupValidationPage() {
   const body = document.getElementById('validationTableBody');
   const syncLogBody = document.getElementById('syncLogBody');
   const statusEl = document.getElementById('validationStatus');
+  const statusFilterEl = document.getElementById('validationStatusFilter');
+  const sicFilterEl = document.getElementById('validationSicFilter');
   const packageFileEl = document.getElementById('usbPackageFile');
   const packageTextEl = document.getElementById('usbPackageText');
   const importReportEl = document.getElementById('lastImportReport');
@@ -15,7 +17,11 @@ function setupValidationPage() {
   }
 
   function render() {
-    const rows = listSubmissionsForValidation();
+    const statusFilter = String(statusFilterEl.value || '').toLowerCase();
+    const sicFilter = String(sicFilterEl.value || '').toLowerCase();
+    const rows = listSubmissionsForValidation()
+      .filter((row) => (statusFilter ? String(row.status || '').toLowerCase() === statusFilter : true))
+      .filter((row) => (sicFilter ? String(row.assigned_sic || '').toLowerCase().includes(sicFilter) : true));
     body.innerHTML = rows.map((row) => `
       <tr>
         <td><input type="checkbox" value="${row.id}" /></td>
@@ -85,6 +91,8 @@ function setupValidationPage() {
   document.getElementById('refreshValidationBtn').addEventListener('click', render);
   document.getElementById('refreshSyncLogBtn').addEventListener('click', renderSyncLogs);
   document.getElementById('refreshDraftPreviewBtn').addEventListener('click', renderDraftPreview);
+  statusFilterEl.addEventListener('change', render);
+  sicFilterEl.addEventListener('input', render);
 
   document.getElementById('markReviewedBtn').addEventListener('click', () => {
     try {
