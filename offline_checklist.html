@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Checklist | ATR-2026</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="offline-checklist">
+  <div class="app-shell">
+    <section class="content">
+      <header class="header">
+        <h1>Offline Dynamic Checklist</h1>
+        <a class="btn" href="validation.html">Go to Validation</a>
+      </header>
+
+      <main>
+        <section class="form-card">
+          <h2>Inspection Header</h2>
+          <div class="form-grid">
+            <label>Equipment Class
+              <select id="equipmentClass">
+                <option value="lifting_equipment">Lifting Equipment</option>
+                <option value="pressure_vessel">Pressure Vessel</option>
+                <option value="steam_trap">Steam Trap</option>
+              </select>
+            </label>
+            <label>Equipment Type
+              <select id="equipmentType"></select>
+            </label>
+            <label>Equipment ID / Tag
+              <input id="equipmentIdentifier" type="text" placeholder="Tag/Serial" />
+            </label>
+            <label>Unit
+              <input id="unitName" type="text" placeholder="Plant Unit" />
+            </label>
+            <label>Inspection Date
+              <input id="inspectionDate" type="date" />
+            </label>
+            <label>Permit No
+              <input id="permitNo" type="text" placeholder="Permit Number" />
+            </label>
+            <label>GAIL SIC
+              <select id="gailSic"></select>
+            </label>
+            <label>Final Decision
+              <select id="finalDecision">
+                <option value="">Select</option>
+                <option value="PASS">PASS</option>
+                <option value="REJECTED">REJECTED</option>
+              </select>
+            </label>
+            <label>Submission Status
+              <select id="submissionStatus">
+                <option value="draft">Draft</option>
+                <option value="submitted">Submitted</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <h2>Pressure Vessel UT Readings</h2>
+          <div class="form-grid">
+            <label>Top (mm)
+              <input id="utTop" type="number" step="any" />
+            </label>
+            <label>Middle (mm)
+              <input id="utMiddle" type="number" step="any" />
+            </label>
+            <label>Bottom (mm)
+              <input id="utBottom" type="number" step="any" />
+            </label>
+          </div>
+        </section>
+
+        <div id="checklistContainer"></div>
+
+        <section class="form-card">
+          <button id="saveDraftBtn" class="btn" type="button">Save Draft</button>
+          <button id="submitChecklistBtn" class="btn btn-primary" type="button">Submit Checklist</button>
+          <button id="exportUsbBtn" class="btn" type="button">Export USB Package</button>
+          <p id="saveStatus"></p>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="offline_checklist.js"></script>
+</body>
+</html>
