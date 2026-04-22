@@ -109,6 +109,7 @@ This repository now includes initial development assets for the offline inspecti
 - Android constraints profile: `data/android_constraints.json`
 - Offline dashboard page: `phase_dashboard.html`
 - Validation email draft preview: `validation.html` (Observation Email Draft Preview section)
+- Validation USB import supports both pasted JSON and uploaded package JSON file
 - Checklist image attachment capture: `offline_checklist.html`
 - Inspection checklist history page: `history.html`
 - Due schedule grouped view page: `due_schedule.html`

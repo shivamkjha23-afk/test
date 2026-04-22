@@ -4,6 +4,7 @@ function setupValidationPage() {
   const body = document.getElementById('validationTableBody');
   const syncLogBody = document.getElementById('syncLogBody');
   const statusEl = document.getElementById('validationStatus');
+  const packageFileEl = document.getElementById('usbPackageFile');
   const packageTextEl = document.getElementById('usbPackageText');
   const importReportEl = document.getElementById('lastImportReport');
   const draftSubjectEl = document.getElementById('draftSubject');
@@ -60,6 +61,14 @@ function setupValidationPage() {
       'Details:',
       ...((report.reason || []).length ? report.reason : ['- None'])
     ].join('\n');
+  }
+
+  function processImportPayload(payload) {
+    const result = importUsbSyncPackage(payload);
+    updateStatus(`Imported package ${result.package_id} (${result.direction}).`);
+    renderLatestImportReport(result.report);
+    render();
+    renderSyncLogs();
   }
 
   function renderDraftPreview() {
@@ -130,13 +139,24 @@ function setupValidationPage() {
   document.getElementById('importUsbBtn').addEventListener('click', () => {
     try {
       const payload = JSON.parse(packageTextEl.value || '{}');
-      const result = importUsbSyncPackage(payload);
-      updateStatus(`Imported package ${result.package_id} (${result.direction}).`);
-      renderLatestImportReport(result.report);
-      render();
-      renderSyncLogs();
+      processImportPayload(payload);
     } catch (error) {
       updateStatus(`Import failed: ${error.message}`);
+    }
+  });
+
+  packageFileEl.addEventListener('change', async () => {
+    const file = packageFileEl.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      packageTextEl.value = text;
+      const payload = JSON.parse(text);
+      processImportPayload(payload);
+    } catch (error) {
+      updateStatus(`File import failed: ${error.message}`);
+    } finally {
+      packageFileEl.value = '';
     }
   });
 
