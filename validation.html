@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validation & Review | ATR-2026</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="validation">
+  <div class="app-shell">
+    <section class="content">
+      <header class="header">
+        <h1>Checklist Validation & Review</h1>
+        <div class="actions">
+          <a class="btn" href="offline_checklist.html">Checklist</a>
+          <a class="btn" href="phase_dashboard.html">Dashboard</a>
+          <a class="btn" href="history.html">History</a>
+          <a class="btn" href="due_schedule.html">Due Schedule</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="table-card">
+          <div class="list-actions">
+            <button class="btn" type="button" id="refreshValidationBtn">Refresh</button>
+            <button class="btn" type="button" id="markReviewedBtn">Mark Reviewed</button>
+            <button class="btn" type="button" id="markObservationBtn">Mark Observation</button>
+            <button class="btn" type="button" id="markClosedBtn">Mark Closed</button>
+            <button class="btn btn-primary" type="button" id="draftEmailBtn">Draft Observation Email</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Select</th>
+                  <th>ID</th>
+                  <th>GAIL SIC</th>
+                  <th>Class</th>
+                  <th>Type</th>
+                  <th>Identifier</th>
+                  <th>Unit</th>
+                  <th>Date</th>
+                  <th>Decision</th>
+                  <th>Images</th>
+                  <th>Review Status</th>
+                </tr>
+              </thead>
+              <tbody id="validationTableBody"></tbody>
+            </table>
+          </div>
+          <p class="muted">Visibility policy: checklist rows are visible to assigned GAIL SIC, creator, or Admin.</p>
+        </section>
+
+        <section class="form-card">
+          <h2>USB Import</h2>
+          <label>Paste package JSON
+            <textarea id="usbPackageText" rows="8" placeholder="Paste exported package json"></textarea>
+          </label>
+          <div class="actions">
+            <button class="btn" type="button" id="importUsbBtn">Import Package</button>
+          </div>
+          <p id="validationStatus"></p>
+          <label>Last Import Report
+            <textarea id="lastImportReport" rows="6" readonly></textarea>
+          </label>
+        </section>
+
+        <section class="table-card">
+          <div class="list-actions">
+            <h2>Sync Package Audit</h2>
+            <button class="btn" type="button" id="refreshSyncLogBtn">Refresh Logs</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Package ID</th>
+                  <th>Direction</th>
+                  <th>Status</th>
+                  <th>Imported At</th>
+                </tr>
+              </thead>
+              <tbody id="syncLogBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <h2>Observation Email Draft Preview</h2>
+          <div class="actions">
+            <button class="btn" type="button" id="refreshDraftPreviewBtn">Refresh Draft</button>
+            <button class="btn btn-primary" type="button" id="openMailClientBtn">Open Mail Client</button>
+          </div>
+          <label>Subject
+            <input type="text" id="draftSubject" readonly />
+          </label>
+          <label>Body
+            <textarea id="draftBody" rows="10" readonly></textarea>
+          </label>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="validation.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Due Schedule</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="due-schedule">
+  <div class="app-shell">
+    <section class="content">
+      <header class="header">
+        <h1>Equipment Due Schedule</h1>
+        <div class="actions">
+          <a class="btn" href="offline_checklist.html">Checklist</a>
+          <a class="btn" href="history.html">History</a>
+          <a class="btn" href="validation.html">Validation</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="table-card">
+          <div class="list-actions">
+            <label>Equipment Class
+              <select id="dueClassFilter">
+                <option value="lifting_equipment">Lifting Equipment</option>
+                <option value="pressure_vessel">Pressure Vessel</option>
+                <option value="steam_trap">Steam Trap</option>
+              </select>
+            </label>
+            <label>Equipment Type
+              <input id="dueTypeFilter" type="text" placeholder="Optional type filter" />
+            </label>
+            <button class="btn" id="refreshDueBtn" type="button">Refresh</button>
+          </div>
+          <div id="dueGroupedView"></div>
+        </section>
+
+        <section class="form-card">
+          <h2>Equipment Detail</h2>
+          <pre id="dueDetail" style="white-space: pre-wrap;">Select equipment to view basic design data and due details.</pre>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="due_schedule.js"></script>
+</body>
+</html>

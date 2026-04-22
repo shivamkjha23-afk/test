@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspection History</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="history">
+  <div class="app-shell">
+    <section class="content">
+      <header class="header">
+        <h1>Inspection History</h1>
+        <div class="actions">
+          <a class="btn" href="offline_checklist.html">Checklist</a>
+          <a class="btn" href="validation.html">Validation</a>
+          <a class="btn" href="phase_dashboard.html">Dashboard</a>
+          <a class="btn" href="due_schedule.html">Due Schedule</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="table-card">
+          <div class="list-actions">
+            <label>Equipment Class
+              <select id="historyClassFilter">
+                <option value="">All</option>
+                <option value="lifting_equipment">Lifting Equipment</option>
+                <option value="pressure_vessel">Pressure Vessel</option>
+                <option value="steam_trap">Steam Trap</option>
+              </select>
+            </label>
+            <label>Search Equipment ID
+              <input id="historySearch" type="text" placeholder="Tag / Identifier" />
+            </label>
+            <button class="btn" id="refreshHistoryBtn" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Class</th>
+                  <th>Type</th>
+                  <th>Identifier</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Decision</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <h2>Checklist Detail</h2>
+          <pre id="historyDetail" style="white-space: pre-wrap;">Select a record to view checklist detail.</pre>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>

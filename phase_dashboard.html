@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Inspection Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="phase-dashboard">
+  <div class="app-shell">
+    <section class="content">
+      <header class="header">
+        <h1>Offline Inspection Metrics Dashboard</h1>
+        <div class="actions">
+          <a class="btn" href="offline_checklist.html">Checklist</a>
+          <a class="btn" href="validation.html">Validation</a>
+          <a class="btn" href="history.html">History</a>
+          <a class="btn" href="due_schedule.html">Due Schedule</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="table-card">
+          <h2>Due Equipment (Equipment-wise)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Equipment Class</th>
+                  <th>Due Count</th>
+                </tr>
+              </thead>
+              <tbody id="dueByEquipmentBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <h2>Review Queue</h2>
+          <p><strong>Pending validation/review:</strong> <span id="pendingReviewCount">0</span></p>
+          <p><strong>With observation:</strong> <span id="observationCount">0</span></p>
+          <p><strong>Total submissions:</strong> <span id="submissionCount">0</span></p>
+          <button class="btn" id="refreshDashboardBtn" type="button">Refresh</button>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="phase_dashboard.js"></script>
+</body>
+</html>

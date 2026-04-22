@@ -95,3 +95,39 @@ Users upload rule:
 3. Choose **Deploy from branch**.
 4. Select branch + root (`/`).
 5. Open published URL.
+
+---
+
+## Offline Android + Web Counterpart (Phase-1 bootstrap)
+
+This repository now includes initial development assets for the offline inspection platform:
+
+- SQL schema draft: `docs/offline_inspection_schema.sql`
+- USB sync contract: `docs/usb_sync_contract.md`
+- Checklist seed templates: `data/checklist_templates.json`
+- Validation rules scaffold: `data/validation_rules.json`
+- Android constraints profile: `data/android_constraints.json`
+- Offline dashboard page: `phase_dashboard.html`
+- Validation email draft preview: `validation.html` (Observation Email Draft Preview section)
+- Checklist image attachment capture: `offline_checklist.html`
+- Inspection checklist history page: `history.html`
+- Due schedule grouped view page: `due_schedule.html`
+- Due schedule to checklist handoff via prefilled query params (`Fill Checklist` action)
+- History to checklist reopen flow (`Reopen Draft` action from history list)
+- Due schedule to history handoff (`View Previous` action with prefilled filters)
+
+These assets align with the confirmed scope:
+- Lifting equipment checklist (including type-specific section logic)
+- Pressure vessel checklist (30 activities + structured UT readings)
+- Steam trap checklist
+- Final decision options: `PASS` / `REJECTED`
+
+### Next development step
+
+Implement API/storage adapters to:
+1. Load checklist templates dynamically.
+2. Persist inspection header + responses + media + UT structured readings.
+3. Export/import USB package format with manifest checksum.
+
+Additional implementation tracking:
+- `docs/implementation_inputs.md` (validation rules, role visibility, Excel format finalization, Android constraints).
